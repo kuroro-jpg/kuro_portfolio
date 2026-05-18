@@ -83,18 +83,18 @@
 
     <!-- hero
     ================================================== -->
-    <section id="hero" class="s-hero target-section" data-parallax="scroll" data-image-src="{{ asset($hero->background_image) }}" data-natural-width=3000 data-natural-height=2000 data-position-y=center>
+    <section id="hero" class="s-hero target-section" data-parallax="scroll" data-image-src="{{ asset(optional($hero)->background_image ?: 'images/hero-bg-3000.jpg') }}" data-natural-width=3000 data-natural-height=2000 data-position-y=center>
 
         <div class="row hero-content">
 
             <div class="column large-full">
 
-                @if($hero->subtitle)
-                <h3 class="subhead">{{ $hero->subtitle }}</h3>
+                @if(optional($hero)->subtitle)
+                <h3 class="subhead">{{ optional($hero)->subtitle }}</h3>
                 @endif
 
                 <h1>
-                {!! $hero->title !!}
+                {!! optional($hero)->title ?: 'Welcome to my portfolio.' !!}
                 </h1>
 
                 <ul class="hero-social">

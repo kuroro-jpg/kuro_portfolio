@@ -17,6 +17,13 @@ class PortfolioController extends Controller
     {
         $settings = Setting::pluck('value', 'key')->toArray();
         $hero = Hero::first();
+        if (!$hero) {
+            $hero = new Hero([
+                'background_image' => 'images/hero-bg-3000.jpg',
+                'title' => 'Welcome to my portfolio.',
+                'subtitle' => '',
+            ]);
+        }
         $about = About::first();
         $experiences = Experience::all();
         $services = Service::all();
