@@ -24,7 +24,17 @@ class PortfolioController extends Controller
                 'subtitle' => '',
             ]);
         }
+
         $about = About::first();
+        if (!$about) {
+            $about = new About([
+                'subhead' => 'About me',
+                'title' => 'I build thoughtful digital experiences.',
+                'profile_pic' => 'images/profile-pic.jpg',
+                'description' => 'This is a default about section. Update your about content in the admin panel.',
+            ]);
+        }
+
         $experiences = Experience::all();
         $services = Service::all();
         $projects = Project::all();

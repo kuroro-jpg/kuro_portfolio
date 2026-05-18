@@ -140,18 +140,18 @@
                 <div class="column large-6 medium-8 tab-full">
 
                     <div class="section-intro" data-num="01" data-aos="fade-up">
-                        <h3 class="subhead">{{ $about->subhead }}</h3>
-                        <h1 class="display-1">{{ $about->title }}</h1>
+                        <h3 class="subhead">{{ optional($about)->subhead ?: 'About me' }}</h3>
+                        <h1 class="display-1">{{ optional($about)->title ?: 'I build thoughtful digital experiences.' }}</h1>
                     </div>
 
                     <div class="profile-pic" data-aos="fade-up">
-                        <img src="{{ asset($about->profile_pic) }}" alt="">
+                        <img src="{{ asset(optional($about)->profile_pic ?: 'images/profile-pic.jpg') }}" alt="">
                     </div>
 
                     <h3 data-aos="fade-up">Profile</h3>
 
                     <p data-aos="fade-up">
-                    {{ $about->description }}
+                    {{ optional($about)->description ?: 'This is a default about section. Update your about content in the admin panel.' }}
                     </p>
 
                 </div>
