@@ -7,7 +7,7 @@ RUN apt-get update && apt-get install -y \
     curl \
     git \
     unzip \
-    libmysqlclient-dev \
+    libmariadb-dev \
     && rm -rf /var/lib/apt/lists/*
 
 # Install PHP extensions
@@ -32,7 +32,7 @@ WORKDIR /app
 
 # Install PHP extensions
 RUN apt-get update && apt-get install -y \
-    libmysqlclient-dev \
+    libmariadb-dev \
     && rm -rf /var/lib/apt/lists*
 
 RUN docker-php-ext-install pdo_mysql mbstring xml zip
