@@ -1,0 +1,15 @@
+.git
+.gitignore
+.env.example
+node_modules
+npm-debug.log
+.DS_Store
+.editorconfig
+Dockerfile
+.docker
+deploy.sh
+seed.sh
+README.md
+phpunit.xml
+storage/logs/*
+bootstrap/cache/*
