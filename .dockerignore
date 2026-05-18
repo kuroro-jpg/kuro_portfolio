@@ -6,7 +6,6 @@ npm-debug.log
 .DS_Store
 .editorconfig
 Dockerfile
-.docker
 deploy.sh
 seed.sh
 README.md
